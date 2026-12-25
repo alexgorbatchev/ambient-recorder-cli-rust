@@ -45,7 +45,7 @@ jobs:
 
       - name: Restore Rust toolchain
         id: rustup
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.rustup/toolchains/1.98.1-${{ matrix.host }}
           key: rustup-${{ runner.os }}-${{ runner.arch }}-1.98.1-clippy-rustfmt-llvm-v1
@@ -58,7 +58,7 @@ jobs:
 
       - name: Save prepared Rust toolchain
         if: steps.rustup.outputs.cache-hit != 'true'
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.rustup/toolchains/1.98.1-${{ matrix.host }}
           key: ${{ steps.rustup.outputs.cache-primary-key }}
@@ -70,7 +70,7 @@ jobs:
           cache-on-failure: true
 
       - name: Install check tools
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: just@1.59.0,cargo-llvm-cov@0.9.1
           fallback: none
@@ -91,7 +91,7 @@ jobs:
 
       - name: Restore native codecs
         id: codecs
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: crates/ambient-recorder/.cache/native
           key: codecs-${{ matrix.os }}-${{ runner.arch }}-${{ hashFiles('crates/ambient-recorder/scripts/native-deps.sh') }}
@@ -102,7 +102,7 @@ jobs:
 
       - name: Save prepared native codecs
         if: steps.codecs.outputs.cache-hit != 'true'
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: crates/ambient-recorder/.cache/native
           key: ${{ steps.codecs.outputs.cache-primary-key }}
