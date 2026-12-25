@@ -33,7 +33,10 @@ async fn socket_lock_uses_exact_native_path_bytes() {
         )
         .await;
         if let Some(expected) = native_error {
-            let Err(Error::Io(actual)) = result else {
+            let Err(Error::Context { source, .. }) = result else {
+                panic!("server must name the failed operation");
+            };
+            let Error::Io(actual) = *source else {
                 panic!("server must preserve the native filename error");
             };
             assert_eq!(actual.raw_os_error(), expected.raw_os_error());
