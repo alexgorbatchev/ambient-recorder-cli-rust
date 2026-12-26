@@ -48,7 +48,7 @@ jobs:
       - name: Install just
         uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
-          tool: just@1.59.0
+          tool: just@1.60.0
           fallback: none
 
       - name: Locate libclang

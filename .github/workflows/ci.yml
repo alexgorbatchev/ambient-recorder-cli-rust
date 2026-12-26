@@ -65,13 +65,13 @@ jobs:
       - name: Restore Cargo dependencies
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          key: ${{ matrix.os }}-llvm-cov-0.9.1-just-1.59.0-${{ hashFiles('crates/ambient-recorder/scripts/*.sh') }}
+          key: ${{ matrix.os }}-llvm-cov-0.9.4-just-1.60.0-${{ hashFiles('crates/ambient-recorder/scripts/*.sh') }}
           cache-on-failure: true
 
       - name: Install check tools
         uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
-          tool: just@1.59.0,cargo-llvm-cov@0.9.1
+          tool: just@1.60.0,cargo-llvm-cov@0.9.4
           fallback: none
 
       - name: Prepare FFmpeg 9.0 and ffprobe on Linux
